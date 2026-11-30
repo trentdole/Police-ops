@@ -1,0 +1,689 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#101c2b">
+
+<title>POLICE OPS</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#eef2f6;color:#182638;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+header{background:#101c2b;color:white;padding:22px 20px}
+
+header h1{margin:0;font-size:25px;letter-spacing:2px}
+
+header p{color:#aabbd0;font-size:12px;margin:6px 0 0}
+
+nav{display:flex;background:#1c2d42;overflow-x:auto}
+
+nav button{background:none;border:0;color:#c5d1df;padding:15px 18px;white-space:nowrap;font-size:14px}
+
+nav button.active{color:white;border-bottom:3px solid #58a6ff}
+
+main{padding:18px;max-width:750px;margin:auto}
+
+h2{font-size:22px}
+
+h3{font-size:16px}
+
+.card{background:white;border:1px solid #dce3eb;border-radius:13px;padding:17px;margin-bottom:14px}
+
+.hero{background:#1b3049;color:white;border-radius:15px;padding:22px;margin-bottom:18px}
+
+.hero p{color:#bdcad9}
+
+.stat{font-size:28px;font-weight:700}
+
+.muted{color:#68788b;font-size:13px}
+
+button.primary{background:#1768aa;color:white;border:0;border-radius:9px;padding:13px 17px;font-weight:600}
+
+button.secondary{background:#e7edf4;color:#263c54;border:0;border-radius:8px;padding:10px}
+
+.stage{border:1px solid #dce3eb;background:white;border-radius:12px;margin-bottom:12px;overflow:hidden}
+
+.stage-title{padding:16px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+
+.stage-content{padding:15px;border-top:1px solid #e5eaf0}
+
+.task{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #edf0f3;font-size:14px;line-height:1.4}
+
+.task:last-child{border:0}
+
+.task input{width:19px;height:19px;flex-shrink:0;accent-color:#16845d}
+
+textarea,input[type=text]{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:8px;font:inherit}
+
+textarea{min-height:100px;resize:vertical}
+
+.progress{height:9px;background:#e0e7ef;border-radius:20px;overflow:hidden;margin:10px 0}
+
+.progress div{height:100%;background:#23976c;width:0%;transition:.2s}
+
+.badge{background:#e7eff8;color:#285d8c;padding:5px 9px;border-radius:20px;font-size:11px}
+
+.hidden{display:none}
+
+footer{text-align:center;color:#8995a4;font-size:11px;padding:25px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>POLICE OPS</h1>
+
+<p>VICTORIAN POLICING OPERATIONAL REFERENCE</p>
+
+</header>
+
+<nav>
+
+<button class="active" data-page="home">Home</button>
+
+<button data-page="playbook">Playbooks</button>
+
+<button data-page="legislation">Legislation</button>
+
+<button data-page="powers">Police Powers</button>
+
+</nav>
+
+<main>
+
+<section id="home">
+
+<div class="hero">
+
+<p>OPERATIONAL TOOLKIT</p>
+
+<h2>Welcome to POLICE OPS</h2>
+
+<p>Your independent policing reference and investigation companion.</p>
+
+<button class="primary" onclick="showPage('playbook')">Open Investigation Playbooks →</button>
+
+</div>
+
+<div class="card">
+
+<h3>Investigation progress</h3>
+
+<div class="stat" id="homeProgress">0%</div>
+
+<div class="progress"><div id="homeBar"></div></div>
+
+<p class="muted">Burglary investigation checklist completion.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Investigation Playbooks</h3>
+
+<p>Interactive guides to assist with structured investigations.</p>
+
+<button class="secondary" onclick="showPage('playbook')">View playbooks</button>
+
+</div>
+
+<div class="card">
+
+<h3>Coming soon</h3>
+
+<p class="muted">Victorian legislation library · Police powers · Traffic investigations · Family violence · Evidence management.</p>
+
+</div>
+
+</section>
+
+<section id="playbook" class="hidden">
+
+<h2>Investigation Playbooks</h2>
+
+<p class="muted">Select an investigation type.</p>
+
+<div class="card">
+
+<h3>🏠 Burglary investigation</h3>
+
+<p class="muted">Scene management, forensic opportunities, witnesses, CCTV and brief preparation.</p>
+
+<button class="primary" onclick="showPage('burglary')">Open checklist →</button>
+
+</div>
+
+<div class="card">
+
+<h3>🚗 Motor vehicle collision</h3>
+
+<p class="muted">Investigation checklist.</p>
+
+<span class="badge">Coming soon</span>
+
+</div>
+
+<div class="card">
+
+<h3>🔥 Fire / Arson</h3>
+
+<span class="badge">Coming soon</span>
+
+</div>
+
+<div class="card">
+
+<h3>⚖️ Assault</h3>
+
+<span class="badge">Coming soon</span>
+
+</div>
+
+</section>
+
+<section id="burglary" class="hidden">
+
+<button class="secondary" onclick="showPage('playbook')">← Back to playbooks</button>
+
+<h2>Burglary investigation</h2>
+
+<p class="muted">Victorian investigation checklist · General reference</p>
+
+<div class="card">
+
+<label>Incident reference (demo only)</label>
+
+<input type="text" id="incident" placeholder="Reference number">
+
+<br><br>
+
+<label>Location (non-identifying)</label>
+
+<input type="text" id="location" placeholder="General location">
+
+</div>
+
+<div class="card">
+
+<h3>Investigation progress</h3>
+
+<div class="stat" id="percent">0%</div>
+
+<div class="progress"><div id="bar"></div></div>
+
+<p class="muted" id="count">0 tasks completed</p>
+
+</div>
+
+<div id="stages"></div>
+
+<div class="card">
+
+<h3>Investigation notes</h3>
+
+<textarea id="notes" placeholder="Non-identifying observations and investigative considerations..."></textarea>
+
+<br><br>
+
+<h3>Outstanding enquiries</h3>
+
+<textarea id="outstanding" placeholder="Record outstanding investigative tasks..."></textarea>
+
+</div>
+
+<div class="card">
+
+<h3>Final review</h3>
+
+<div id="review"></div>
+
+<p class="muted">Completion does not establish that an investigation or brief is complete.</p>
+
+</div>
+
+<div class="card">
+
+<button class="primary" onclick="exportRecord()">Copy investigation summary</button>
+
+<br><br>
+
+<button class="secondary" onclick="resetChecklist()">Reset checklist</button>
+
+</div>
+
+</section>
+
+<section id="legislation" class="hidden">
+
+<h2>Victorian Legislation</h2>
+
+<div class="card">
+
+<h3>Legislation library</h3>
+
+<p>This section will contain searchable references to Victorian Acts and official legislation sources.</p>
+
+<a href="https://www.legislation.vic.gov.au/" target="_blank">Visit Victorian Legislation</a>
+
+</div>
+
+</section>
+
+<section id="powers" class="hidden">
+
+<h2>Police Powers</h2>
+
+<div class="card">
+
+<p>Future section for searchable police powers, procedural references and links to authoritative sources.</p>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>POLICE OPS · INDEPENDENT REFERENCE TOOL<br>Not an official Victoria Police application.</footer>
+
+<script>
+
+const sections=[
+
+["1. Initial response and scene safety",[
+
+"Assess immediate safety risks and hazards",
+
+"Arrange emergency assistance if required",
+
+"Identify occupants, victims and persons present",
+
+"Consider whether a suspect may still be present",
+
+"Establish appropriate scene boundaries",
+
+"Protect potential evidence from disturbance",
+
+"Notify supervisor and consider specialist assistance",
+
+"Record arrival time and initial observations"]],
+
+["2. Establish the circumstances",[
+
+"Establish when premises were last known to be secure",
+
+"Establish when and how burglary was discovered",
+
+"Identify possible entry and exit points",
+
+"Document apparent method of entry or damage",
+
+"Determine whether premises were occupied",
+
+"Identify stolen, damaged or disturbed property",
+
+"Confirm ownership and persons with legitimate access",
+
+"Build a chronological timeline",
+
+"Consider alternative explanations"]],
+
+["3. Scene examination and forensic opportunities",[
+
+"Photograph overall scene where practicable",
+
+"Photograph entry points and damage",
+
+"Consider fingerprint opportunities",
+
+"Consider DNA and biological evidence",
+
+"Consider footwear impressions",
+
+"Consider toolmarks and tool evidence",
+
+"Consider fibres, glass, paint and trace evidence",
+
+"Avoid unnecessary handling of potential exhibits",
+
+"Request forensic services where appropriate",
+
+"Document collection, packaging and continuity"]],
+
+["4. Victim and witness enquiries",[
+
+"Obtain a detailed account from the victim",
+
+"Establish descriptions of persons or vehicles seen",
+
+"Identify neighbouring residents and businesses",
+
+"Identify other potential witnesses",
+
+"Identify people with legitimate access",
+
+"Explore relevant relationships or disputes",
+
+"Record property loss and victim impact",
+
+"Obtain appropriate statements"]],
+
+["5. CCTV, digital and intelligence enquiries",[
+
+"Identify private CCTV cameras",
+
+"Identify nearby business and residential CCTV",
+
+"Identify doorbell cameras",
+
+"Identify possible dashcam footage",
+
+"Seek prompt preservation of relevant footage",
+
+"Obtain footage through appropriate lawful processes",
+
+"Review footage and document observations",
+
+"Consider relevant intelligence enquiries",
+
+"Record potential vehicle details",
+
+"Consider other relevant digital evidence"]],
+
+["6. Suspect identification and follow-up",[
+
+"Identify possible suspects and basis for suspicion",
+
+"Assess available evidence and lawful grounds",
+
+"Identify relevant investigative opportunities",
+
+"Investigate possible locations of stolen property",
+
+"Conduct appropriate lawful database enquiries",
+
+"Plan interviews in accordance with applicable requirements",
+
+"Assess whether arrest or other intervention is lawful",
+
+"Follow up additional leads and inconsistencies",
+
+"Document negative investigative results"]],
+
+["7. Stolen property and victim follow-up",[
+
+"Prepare an itemised stolen property inventory",
+
+"Record serial numbers and identifying marks",
+
+"Establish approximate replacement value",
+
+"Obtain proof of ownership where available",
+
+"Consider appropriate stolen-property recording",
+
+"Document recovered property",
+
+"Record property return and receipt processes",
+
+"Provide appropriate victim updates"]],
+
+["8. Brief preparation and finalisation",[
+
+"Assess appropriate offence classification",
+
+"Identify offence elements and supporting evidence",
+
+"Check witness and victim statements",
+
+"Check exhibits and continuity",
+
+"Check forensic results",
+
+"Check CCTV and digital evidence",
+
+"Consider disclosure and unused material",
+
+"Identify evidentiary gaps and outstanding enquiries",
+
+"Seek supervisory review where appropriate",
+
+"Record outcome and administrative finalisation"]]
+
+];
+
+const reviews=[
+
+"All available evidence identified and accounted for",
+
+"Witnesses and relevant accounts addressed",
+
+"Forensic opportunities and results considered",
+
+"CCTV and digital enquiries addressed",
+
+"Offence elements assessed against evidence",
+
+"Disclosure and unused material considered",
+
+"Victim communication considered",
+
+"Appropriate supervisory review completed"
+
+];
+
+let checked=JSON.parse(localStorage.getItem("poChecks")||"{}");
+
+let reviewState=JSON.parse(localStorage.getItem("poReview")||"{}");
+
+function save(){
+
+localStorage.setItem("poChecks",JSON.stringify(checked));
+
+localStorage.setItem("poReview",JSON.stringify(reviewState));
+
+localStorage.setItem("poNotes",document.getElementById("notes")?.value||"");
+
+localStorage.setItem("poOutstanding",document.getElementById("outstanding")?.value||"");
+
+localStorage.setItem("poIncident",document.getElementById("incident")?.value||"");
+
+localStorage.setItem("poLocation",document.getElementById("location")?.value||"");
+
+update();
+
+}
+
+function showPage(page){
+
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+
+document.getElementById(page).classList.remove("hidden");
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+window.scrollTo(0,0);
+
+}
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+const stages=document.getElementById("stages");
+
+sections.forEach((section,i)=>{
+
+let div=document.createElement("div");
+
+div.className="stage";
+
+let title=document.createElement("div");
+
+title.className="stage-title";
+
+title.innerHTML="<span>"+section[0]+"</span><span class='badge' id='stage"+i+"'>0/"+section[1].length+"</span>";
+
+let content=document.createElement("div");
+
+content.className="stage-content";
+
+section[1].forEach((task,j)=>{
+
+let id=i+"-"+j;
+
+let label=document.createElement("label");
+
+label.className="task";
+
+let input=document.createElement("input");
+
+input.type="checkbox";
+
+input.checked=!!checked[id];
+
+input.addEventListener("change",()=>{checked[id]=input.checked;save()});
+
+let span=document.createElement("span");
+
+span.textContent=task;
+
+label.append(input,span);
+
+content.append(label);
+
+});
+
+title.addEventListener("click",()=>content.classList.toggle("hidden"));
+
+div.append(title,content);
+
+stages.append(div);
+
+});
+
+const review=document.getElementById("review");
+
+reviews.forEach((item,i)=>{
+
+let label=document.createElement("label");
+
+label.className="task";
+
+let input=document.createElement("input");
+
+input.type="checkbox";
+
+input.checked=!!reviewState[i];
+
+input.addEventListener("change",()=>{reviewState[i]=input.checked;save()});
+
+let span=document.createElement("span");
+
+span.textContent=item;
+
+label.append(input,span);
+
+review.append(label);
+
+});
+
+function update(){
+
+let total=sections.reduce((n,s)=>n+s[1].length,0);
+
+let done=Object.values(checked).filter(Boolean).length;
+
+let pct=Math.round(done/total*100);
+
+document.getElementById("percent").textContent=pct+"%";
+
+document.getElementById("bar").style.width=pct+"%";
+
+document.getElementById("count").textContent=done+" of "+total+" tasks completed";
+
+document.getElementById("homeProgress").textContent=pct+"%";
+
+document.getElementById("homeBar").style.width=pct+"%";
+
+sections.forEach((s,i)=>{
+
+let n=s[1].filter((t,j)=>!!checked[i+"-"+j]).length;
+
+document.getElementById("stage"+i).textContent=n+"/"+s[1].length;
+
+});
+
+}
+
+["notes","outstanding","incident","location"].forEach(id=>{
+
+let el=document.getElementById(id);
+
+el.value=localStorage.getItem("po"+id.charAt(0).toUpperCase()+id.slice(1))||"";
+
+el.addEventListener("input",save);
+
+});
+
+function exportRecord(){
+
+let output="POLICE OPS - BURGLARY INVESTIGATION\n";
+
+output+="Reference: "+incident.value+"\nLocation: "+location.value+"\n\n";
+
+sections.forEach((s,i)=>{
+
+output+=s[0]+"\n";
+
+s[1].forEach((t,j)=>output+=(checked[i+"-"+j]?"[x] ":"[ ] ")+t+"\n");
+
+output+="\n";
+
+});
+
+output+="NOTES\n"+notes.value+"\n\nOUTSTANDING ENQUIRIES\n"+outstanding.value+"\n\nFINAL REVIEW\n";
+
+reviews.forEach((r,i)=>output+=(reviewState[i]?"[x] ":"[ ] ")+r+"\n");
+
+if(navigator.clipboard?.writeText){
+
+navigator.clipboard.writeText(output).then(()=>alert("Investigation summary copied."));
+
+}else{alert("Clipboard unavailable on this browser.")}
+
+}
+
+function resetChecklist(){
+
+if(!confirm("Reset all checklist progress and notes on this device?"))return;
+
+checked={};reviewState={};
+
+["notes","outstanding","incident","location"].forEach(id=>{document.getElementById(id).value="";localStorage.removeItem("po"+id.charAt(0).toUpperCase()+id.slice(1))});
+
+save();
+
+location.reload();
+
+}
+
+update();
+
+</script>
+
+</body>
+
+</html>
