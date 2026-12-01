@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111d2b">
+<title>POLICE OPS | Powers</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101923;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #172536;
+  padding: 22px 18px;
+  border-bottom: 2px solid #397bb7;
+}
+.brand {
+  color: #8dbff0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+h1 { margin: 12px 0 5px; font-size: 27px; }
+.subtitle { color: #9eafc1; font-size: 12px; }
+main { padding: 18px; }
+.back {
+  color: #8dbff0;
+  text-decoration: none;
+  font-size: 14px;
+}
+.search {
+  width: 100%;
+  padding: 15px;
+  margin: 20px 0;
+  background: #1c2b3b;
+  border: 1px solid #40556b;
+  border-radius: 9px;
+  color: white;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.category {
+  background: #1b2a3a;
+  border: 1px solid #344b62;
+  padding: 18px 12px;
+  border-radius: 9px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  min-height: 85px;
+}
+.category span {
+  display: block;
+  color: #8dbff0;
+  font-size: 11px;
+  margin-top: 8px;
+  font-weight: normal;
+}
+.section-title {
+  margin: 28px 0 12px;
+  font-size: 17px;
+}
+.result {
+  background: #1b2a3a;
+  border: 1px solid #344b62;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.result h3 { margin: 0 0 8px; font-size: 16px; }
+.result p { color: #b6c4d3; font-size: 13px; }
+.result a { color: #8dbff0; font-size: 13px; }
+.notice {
+  margin-top: 24px;
+  padding: 14px;
+  background: #292f37;
+  border-left: 3px solid #d4a34d;
+  color: #d6dce3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hidden { display: none; }
+footer {
+  padding: 25px 18px;
+  color: #8293a5;
+  text-align: center;
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">POLICE OPS</div>
+  <h1>Police Powers</h1>
+  <div class="subtitle">VICTORIA · OPERATIONAL REFERENCE</div>
+</header>
+<main>
+  <a class="back" href="index.html">← Back to Dashboard</a>
+  <input id="search" class="search"
+    type="search" placeholder="Search police powers..."
+    aria-label="Search police powers">
+
+  <div class="grid" id="categories">
+    <button class="category" data-search="arrest">
+      Arrest <span>Arrest powers</span>
+    </button>
+    <button class="category" data-search="search">
+      Search <span>Person and property</span>
+    </button>
+    <button class="category" data-search="entry">
+      Entry <span>Premises and locations</span>
+    </button>
+    <button class="category" data-search="questioning">
+      Questioning <span>Detention and interviews</span>
+    </button>
+    <button class="category" data-search="seizure">
+      Seizure <span>Property and evidence</span>
+    </button>
+    <button class="category" data-search="traffic">
+      Traffic <span>Roadside powers</span>
+    </button>
+  </div>
+
+  <h2 class="section-title">Quick References</h2>
+  <div id="results">
+    <div class="result" data-category="arrest">
+      <h3>Arrest</h3>
+      <p>Reference material for Victorian arrest powers, including statutory authority, preconditions and safeguards.</p>
+    </div>
+    <div class="result" data-category="search">
+      <h3>Search</h3>
+      <p>Reference material for search powers, applicable grounds and legal limitations.</p>
+    </div>
+    <div class="result" data-category="entry">
+      <h3>Entry</h3>
+      <p>Reference material for police entry powers and relevant authorisations.</p>
+    </div>
+    <div class="result" data-category="questioning">
+      <h3>Questioning</h3>
+      <p>Reference material for questioning, detention and interview safeguards.</p>
+    </div>
+    <div class="result" data-category="seizure">
+      <h3>Seizure</h3>
+      <p>Reference material for seizure, handling and recording of property and evidence.</p>
+    </div>
+    <div class="result" data-category="traffic">
+      <h3>Traffic</h3>
+      <p>Reference material for roadside police powers and traffic enforcement.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    IMPORTANT: This is an initial navigation prototype, not legal advice
+    or an authoritative statement of police powers. Verify current
+    legislation, Victoria Police policy and applicable procedures
+    before exercising any power.
+  </div>
+</main>
+<footer>POLICE OPS · VICTORIA · OPERATIONAL REFERENCE</footer>
+<script>
+const search = document.getElementById('search');
+const results = [...document.querySelectorAll('.result')];
+const categories = [...document.querySelectorAll('.category')];
+
+function filterResults(term) {
+  const value = term.toLowerCase().trim();
+  results.forEach(item => {
+    item.classList.toggle('hidden',
+      !item.textContent.toLowerCase().includes(value) &&
+      !item.dataset.category.includes(value));
+  });
+  categories.forEach(item => {
+    item.classList.toggle('hidden',
+      !item.textContent.toLowerCase().includes(value) &&
+      !item.dataset.search.includes(value));
+  });
+}
+search.addEventListener('input', e => filterResults(e.target.value));
+categories.forEach(button => {
+  button.addEventListener('click', () => {
+    search.value = button.dataset.search;
+    filterResults(search.value);
+    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
