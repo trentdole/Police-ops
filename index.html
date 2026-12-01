@@ -1,617 +1,229 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101b2a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="POLICE OPS">
-<link rel="manifest" href="manifest.json">
-<title>POLICE OPS | Victoria</title>
-
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./square_rounded_corner_app_icon_style_dark_tactica.png">
+<title>POLICE OPS</title>
 <style>
-:root {
-  --bg:#0c1420;
-  --panel:#162436;
-  --panel2:#1d3045;
-  --blue:#398bd1;
-  --light:#dce7f2;
-  --muted:#91a4b9;
-  --border:#2c4056;
-  --gold:#d5a957;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--light);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-header {
-  padding:22px 18px 18px;
-  background:#111e2e;
-  border-bottom:2px solid var(--blue);
-}
-.brand {
-  color:#83b9ed;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-header h1 {
-  font-size:27px;
-  letter-spacing:2px;
-  margin:10px 0 4px;
-}
-header p {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
-  margin:0;
-}
-nav {
-  display:flex;
-  overflow-x:auto;
-  background:#17273a;
-  border-bottom:1px solid var(--border);
-  scrollbar-width:none;
-}
-nav button {
-  flex-shrink:0;
-  background:none;
-  border:0;
-  color:#aebfd0;
-  padding:15px 17px;
-  font-size:13px;
-}
-nav button.active {
-  color:white;
-  border-bottom:3px solid #54a6ed;
-}
-main {
-  max-width:850px;
-  margin:auto;
-  padding:19px;
-  padding-bottom:50px;
-}
-.page {display:none}
-.page.active {display:block}
-.eyebrow {
-  color:#78b7ed;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.7px;
-}
-.hero {
-  background:linear-gradient(135deg,#1c3855,#142438);
-  border:1px solid #355471;
-  border-radius:15px;
-  padding:21px;
-  margin-bottom:20px;
-}
-.hero h2 {font-size:24px;margin:10px 0}
-.hero p {color:#bdcbd9;font-size:13px;line-height:1.6}
-h2 {font-size:21px;margin:8px 0 16px}
-h3 {font-size:16px;margin:0 0 8px}
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:24px 0 13px;
-}
-.section-heading h3 {margin:0}
-.muted {color:var(--muted);font-size:12px;line-height:1.5}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-}
-.tile {
-  text-align:left;
-  min-height:105px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  color:white;
-  padding:15px;
-}
-.tile:active {background:var(--panel2)}
-.tile .symbol {
-  display:block;
-  font-size:23px;
-  margin-bottom:10px;
-}
-.tile strong {font-size:14px}
-.tile small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:12px;
-}
-.search {
-  width:100%;
-  background:#17283b;
-  border:1px solid #40566d;
-  color:white;
-  border-radius:10px;
-  padding:15px;
-  font-size:16px;
-  margin:14px 0;
-  outline:none;
-}
-.search:focus {border-color:var(--blue)}
-.category {
-  width:100%;
-  text-align:left;
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:white;
-  padding:16px;
-  border-radius:10px;
-  margin-bottom:9px;
-}
-.category span {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
-}
-.primary {
-  background:#216da9;
-  border:0;
-  color:white;
-  padding:12px 16px;
-  border-radius:8px;
-  font-weight:700;
-}
-.secondary {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:#dce7f2;
-  padding:10px 13px;
-  border-radius:8px;
-}
-a {color:#83b9ed}
-.detail-title {font-size:22px;margin:10px 0}
-.notice {
-  border-left:3px solid var(--gold);
-  background:#252a2f;
-  color:#d8dce1;
-  border-radius:5px;
-  padding:13px;
-  font-size:12px;
-  line-height:1.6;
-  margin:16px 0;
-}
-.tag {
-  display:inline-block;
-  background:#263e57;
-  color:#9bcaf2;
-  padding:5px 8px;
-  border-radius:5px;
-  font-size:10px;
-  margin-bottom:9px;
-}
-.row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.hidden {display:none!important}
-footer {
-  text-align:center;
-  color:#708399;
-  font-size:10px;
-  padding:25px 10px;
-}
-@media(min-width:600px) {
-  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+:root{--bg:#071426;--panel:#10233b;--panel2:#162d49;--line:#29415d;--blue:#3d8bfd;--text:#edf4ff;--muted:#9eb1c9;--gold:#e7b85c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 16px;background:#091a30;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px}
+.sub{color:var(--muted);font-size:12px;margin-top:5px;letter-spacing:1px}
+nav{display:flex;overflow-x:auto;gap:7px;padding:11px;background:#0b1c31;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:none;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-weight:700}
+nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+main{padding:16px;max-width:850px;margin:auto}
+h1{font-size:24px;margin:8px 0 6px}
+h2{font-size:18px;margin:22px 0 10px}
+h3{font-size:15px;margin:0 0 8px}
+p{line-height:1.5}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0}
+.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 13px;text-align:left;color:var(--text);min-height:90px}
+.tile strong{display:block;margin-bottom:6px;font-size:15px}
+.tile span{color:var(--muted);font-size:12px}
+button{font:inherit;cursor:pointer}
+.action{background:var(--blue);border:0;color:white;padding:10px 13px;border-radius:8px;font-weight:700;margin:4px 5px 4px 0}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;margin:4px 5px 4px 0}
+.search{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#091a30;color:white;font-size:16px;margin:10px 0}
+.tag{display:inline-block;padding:5px 8px;border-radius:5px;background:#203b5c;color:#b9d8ff;font-size:11px;font-weight:700;margin:2px 4px 6px 0}
+.warning{border-left:4px solid var(--gold);background:#2b2a24;padding:12px;border-radius:5px;color:#f6e6c5}
+.source{color:#8fc0ff;word-break:break-word}
+.hidden{display:none}
+ul{padding-left:20px;line-height:1.55}
+li{margin:5px 0}
+footer{padding:25px 16px;color:var(--muted);font-size:11px;text-align:center}
 </style>
 </head>
-
 <body>
 <header>
-  <div class="brand">POLICE OPS</div>
-  <h1>OPERATIONAL RESOURCE</h1>
-  <p>VICTORIA · POLICE REFERENCE PLATFORM</p>
+ <div class="brand">POLICE OPS</div>
+ <div class="sub">VICTORIA • OPERATIONAL REFERENCE</div>
 </header>
 
-<nav id="navigation">
-  <button class="active" data-page="home">Home</button>
-  <button data-page="powers">Police Powers</button>
-  <button data-page="playbooks">Playbooks</button>
-  <button data-page="legislation">Legislation</button>
-  <button data-page="traffic">Traffic</button>
-  <button data-page="investigations">Investigations</button>
-  <button data-page="saved">Saved</button>
+<nav id="nav">
+ <button class="active" data-page="home">Home</button>
+ <button data-page="powers">Police Powers</button>
+ <button data-page="playbooks">Playbooks</button>
+ <button data-page="legislation">Legislation</button>
+ <button data-page="traffic">Traffic</button>
+ <button data-page="investigations">Investigations</button>
+ <button data-page="saved">Saved</button>
 </nav>
 
 <main>
-
-<!-- HOME -->
-<section class="page active" id="home">
-  <div class="hero">
-    <div class="eyebrow">OPERATIONAL COMMAND</div>
-    <h2>Welcome to POLICE OPS</h2>
-    <p>A central operational reference platform for Victorian police members.</p>
-    <button class="primary" data-open="powers">OPEN QUICK FINDER →</button>
-  </div>
-
-  <div class="section-heading">
-    <h3>Operational Modules</h3>
-    <span class="muted">STAGE 1</span>
-  </div>
-
-  <div class="grid">
-    <button class="tile" data-open="powers">
-      <span class="symbol">⚖️</span>
-      <strong>Police Powers</strong>
-      <small>Search powers and legal references</small>
-    </button>
-    <button class="tile" data-open="playbooks">
-      <span class="symbol">📋</span>
-      <strong>Playbooks</strong>
-      <small>Operational checklists</small>
-    </button>
-    <button class="tile" data-open="legislation">
-      <span class="symbol">📚</span>
-      <strong>Legislation</strong>
-      <small>Victorian Acts and references</small>
-    </button>
-    <button class="tile" data-open="traffic">
-      <span class="symbol">🚔</span>
-      <strong>Traffic Operations</strong>
-      <small>Roadside operational resources</small>
-    </button>
-    <button class="tile" data-open="investigations">
-      <span class="symbol">🔎</span>
-      <strong>Investigations</strong>
-      <small>Evidence and enquiries</small>
-    </button>
-    <button class="tile" data-open="saved">
-      <span class="symbol">★</span>
-      <strong>Saved Resources</strong>
-      <small>Your bookmarked references</small>
-    </button>
-  </div>
-
-  <div class="notice">
-    INFORMATION PLATFORM: Always verify current legislation,
-    Victoria Police policy and operational procedures before
-    exercising a police power.
-  </div>
+<section id="home" class="page">
+ <span class="tag">OPERATIONAL TOOLKIT</span>
+ <h1>Welcome to POLICE OPS</h1>
+ <p class="muted">A quick-access reference for Victorian policing. Find legislation, operational references and practical checklists.</p>
+ <div class="tilegrid">
+  <button class="tile" onclick="showPage('powers')"><strong>⚖️ Police Powers</strong><span>Arrest, search, entry and more</span></button>
+  <button class="tile" onclick="showPage('playbooks')"><strong>📘 Playbooks</strong><span>Operational checklists</span></button>
+  <button class="tile" onclick="showPage('legislation')"><strong>📚 Legislation</strong><span>Victorian Acts and sources</span></button>
+  <button class="tile" onclick="showPage('traffic')"><strong>🚔 Traffic</strong><span>Traffic-related references</span></button>
+  <button class="tile" onclick="showPage('investigations')"><strong>🔎 Investigations</strong><span>Investigation resources</span></button>
+  <button class="tile" onclick="showPage('saved')"><strong>★ Saved</strong><span>Your bookmarked references</span></button>
+ </div>
+ <div class="card">
+  <h3>Current development focus</h3>
+  <p class="muted">Police Powers is being developed first. The Arrest reference is the first detailed topic.</p>
+ </div>
 </section>
 
-<!-- POLICE POWERS -->
-<section class="page" id="powers">
-  <div class="eyebrow">VICTORIA · OPERATIONAL REFERENCE</div>
-  <h2>Police Powers Quick Finder</h2>
-  <p class="muted">Find a topic and access its legal reference material.</p>
-  <input class="search" id="powerSearch" placeholder="Search powers..." type="search">
-
-  <div id="powerList">
-    <button class="category" data-power="arrest">
-      <strong>Arrest</strong>
-      <span>Arrest powers, authority and safeguards</span>
-    </button>
-    <button class="category" data-power="search">
-      <strong>Search</strong>
-      <span>Persons, vehicles and property</span>
-    </button>
-    <button class="category" data-power="entry">
-      <strong>Entry</strong>
-      <span>Premises, locations and authorisations</span>
-    </button>
-    <button class="category" data-power="questioning">
-      <strong>Questioning and Detention</strong>
-      <span>Interviews, questioning and safeguards</span>
-    </button>
-    <button class="category" data-power="seizure">
-      <strong>Seizure and Evidence</strong>
-      <span>Property, exhibits and evidence handling</span>
-    </button>
-    <button class="category" data-power="traffic">
-      <strong>Traffic Powers</strong>
-      <span>Roadside powers and vehicle enforcement</span>
-    </button>
-    <button class="category" data-power="drugs">
-      <strong>Drugs</strong>
-      <span>Drug-related powers and investigations</span>
-    </button>
-    <button class="category" data-power="firearms">
-      <strong>Firearms</strong>
-      <span>Firearms-related powers and legislation</span>
-    </button>
-  </div>
-
-  <div id="powerDetail" class="card hidden">
-    <button class="secondary" id="backPowers">← Back to powers</button>
-    <div id="powerContent"></div>
-  </div>
-
-  <div class="notice">
-    This module is an initial topic index. It does not yet contain
-    verified legal advice or a complete statement of any police power.
-    Legal conditions and section references must be checked against
-    current official sources before operational reliance.
-  </div>
+<section id="powers" class="page hidden">
+ <span class="tag">QUICK FINDER</span>
+ <h1>Police Powers</h1>
+ <p class="muted">Search for a power or select a topic below.</p>
+ <input class="search" id="powerSearch" placeholder="Search arrest, entry, traffic..." oninput="renderPowers()">
+ <div id="powerList"></div>
+ <div id="powerDetail"></div>
 </section>
 
-<!-- PLAYBOOKS -->
-<section class="page" id="playbooks">
-  <div class="eyebrow">OPERATIONAL RESOURCES</div>
-  <h2>Playbooks</h2>
-  <p class="muted">Structured checklists for operational tasks.</p>
-  <div class="card">
-    <h3>Initial Incident Response</h3>
-    <p class="muted">Initial assessment, scene safety, priorities and recording.</p>
-    <span class="tag">PLANNED RESOURCE</span>
-  </div>
-  <div class="card">
-    <h3>Evidence Management</h3>
-    <p class="muted">Exhibit identification, continuity and documentation.</p>
-    <span class="tag">PLANNED RESOURCE</span>
-  </div>
-  <div class="card">
-    <h3>Witness Management</h3>
-    <p class="muted">Witness details, accounts and investigative follow-up.</p>
-    <span class="tag">PLANNED RESOURCE</span>
-  </div>
-  <div class="card">
-    <h3>Family Violence Response</h3>
-    <p class="muted">Risk assessment, safety and referral resources.</p>
-    <span class="tag">PLANNED RESOURCE</span>
-  </div>
+<section id="playbooks" class="page hidden">
+ <h1>Operational Playbooks</h1>
+ <p class="muted">Structured operational checklists. Content is under development.</p>
+ <div class="card"><h3>Family violence response</h3><span class="tag">UNDER DEVELOPMENT</span><p>Scene safety, risk assessment, evidence and referral considerations.</p></div>
+ <div class="card"><h3>High-risk vehicle intercept</h3><span class="tag">UNDER DEVELOPMENT</span><p>Planning, risk assessment, communications and post-incident actions.</p></div>
+ <div class="card"><h3>Missing person response</h3><span class="tag">UNDER DEVELOPMENT</span><p>Initial enquiries, risk factors, preservation of evidence and escalation.</p></div>
 </section>
 
-<!-- LEGISLATION -->
-<section class="page" id="legislation">
-  <div class="eyebrow">VICTORIAN LAW</div>
-  <h2>Legislation Library</h2>
-  <p class="muted">Official legislation sources and planned searchable references.</p>
-  <input class="search" id="lawSearch" placeholder="Find an Act..." type="search">
-  <div id="lawList">
-    <div class="card law"><h3>Crimes Act 1958</h3><p class="muted">Offences and related criminal law provisions.</p></div>
-    <div class="card law"><h3>Summary Offences Act 1966</h3><p class="muted">Summary offences and associated provisions.</p></div>
-    <div class="card law"><h3>Criminal Procedure Act 2009</h3><p class="muted">Criminal procedure and court processes.</p></div>
-    <div class="card law"><h3>Victoria Police Act 2013</h3><p class="muted">Victoria Police legislative framework.</p></div>
-    <div class="card law"><h3>Road Safety Act 1986</h3><p class="muted">Road safety and traffic-related provisions.</p></div>
-    <div class="card law"><h3>Control of Weapons Act 1990</h3><p class="muted">Weapons-related offences and provisions.</p></div>
-    <div class="card law"><h3>Drugs, Poisons and Controlled Substances Act 1981</h3><p class="muted">Drug-related legislation.</p></div>
-    <div class="card law"><h3>Family Violence Protection Act 2008</h3><p class="muted">Family violence legislation and protective orders.</p></div>
-  </div>
-  <div class="notice">
-    These are starting catalogue entries, not downloaded legislation.
-    Always check the current authorised version and commencement dates.
-  </div>
-  <a href="https://www.legislation.vic.gov.au/" target="_blank" rel="noopener">
-    Open Victorian Legislation official website →
-  </a>
+<section id="legislation" class="page hidden">
+ <h1>Victorian Legislation</h1>
+ <p class="muted">Use the official legislation website to confirm the current authorised version and exact wording.</p>
+ <div id="acts"></div>
 </section>
 
-<!-- TRAFFIC -->
-<section class="page" id="traffic">
-  <div class="eyebrow">ROAD POLICING</div>
-  <h2>Traffic Operations</h2>
-  <div class="card">
-    <h3>Vehicle Intercepts</h3>
-    <p class="muted">Operational reference and roadside procedures.</p>
-  </div>
-  <div class="card">
-    <h3>Driver Testing</h3>
-    <p class="muted">Testing-related legislation and procedures.</p>
-  </div>
-  <div class="card">
-    <h3>Vehicle Searches</h3>
-    <p class="muted">Search authority and applicable safeguards.</p>
-  </div>
-  <div class="card">
-    <h3>Road Safety</h3>
-    <p class="muted">Roadside enforcement and relevant legislation.</p>
-  </div>
+<section id="traffic" class="page hidden">
+ <h1>Traffic</h1>
+ <p class="muted">Traffic references are under development.</p>
+ <div class="card"><h3>Road Safety Act 1986</h3><span class="tag">SOURCE</span><p>Official Act and current amendments.</p><a class="source" href="https://www.legislation.vic.gov.au/" target="_blank" rel="noopener">Open Victorian legislation</a></div>
+ <div class="card"><h3>Traffic intercepts</h3><span class="tag">UNDER DEVELOPMENT</span><p>We will build a searchable traffic powers reference next.</p></div>
 </section>
 
-<!-- INVESTIGATIONS -->
-<section class="page" id="investigations">
-  <div class="eyebrow">INVESTIGATIVE RESOURCES</div>
-  <h2>Investigations</h2>
-  <div class="card">
-    <h3>Investigation Planning</h3>
-    <p class="muted">Enquiry planning and investigative priorities.</p>
-  </div>
-  <div class="card">
-    <h3>Evidence and Exhibits</h3>
-    <p class="muted">Evidence recording and continuity references.</p>
-  </div>
-  <div class="card">
-    <h3>Witnesses</h3>
-    <p class="muted">Witness management and account recording.</p>
-  </div>
-  <div class="card">
-    <h3>Investigative Interviewing</h3>
-    <p class="muted">Interview preparation and relevant safeguards.</p>
-  </div>
+<section id="investigations" class="page hidden">
+ <h1>Investigations</h1>
+ <p class="muted">Investigation resources are under development.</p>
+ <div class="card"><h3>Evidence and statements</h3><span class="tag">UNDER DEVELOPMENT</span><p>Evidence handling, statement-taking and investigative planning.</p></div>
+ <div class="card"><h3>Interview preparation</h3><span class="tag">UNDER DEVELOPMENT</span><p>Interview planning, recording and procedural safeguards.</p></div>
 </section>
 
-<!-- SAVED -->
-<section class="page" id="saved">
-  <div class="eyebrow">PERSONAL REFERENCE</div>
-  <h2>Saved Resources</h2>
-  <p class="muted">Your saved Police Powers topics appear here.</p>
-  <div id="savedList"></div>
+<section id="saved" class="page hidden">
+ <h1>Saved References</h1>
+ <p class="muted">Your saved references are stored on this device.</p>
+ <div id="savedList"></div>
 </section>
-
-<footer>
-  POLICE OPS · VICTORIA<br>
-  OPERATIONAL REFERENCE PLATFORM
-</footer>
 </main>
 
+<footer>POLICE OPS • Independent reference project • Verify current law, policy and procedures before operational use.</footer>
+
 <script>
-const pages = document.querySelectorAll('.page');
-const navButtons = document.querySelectorAll('nav button');
+const powers=[
+ {id:"arrest",name:"Arrest",desc:"Arrest without warrant, apprehension and custody provisions.",status:"DEVELOPED"},
+ {id:"search",name:"Search",desc:"Search powers relating to people, vehicles and property.",status:"UNDER DEVELOPMENT"},
+ {id:"entry",name:"Entry",desc:"Entry to premises and related powers.",status:"UNDER DEVELOPMENT"},
+ {id:"detention",name:"Detention and questioning",desc:"Custody, questioning and safeguards.",status:"UNDER DEVELOPMENT"},
+ {id:"seizure",name:"Seizure and evidence",desc:"Seizure, handling and preservation of property.",status:"UNDER DEVELOPMENT"},
+ {id:"traffic",name:"Traffic powers",desc:"Vehicle intercepts and statutory traffic powers.",status:"UNDER DEVELOPMENT"},
+ {id:"drugs",name:"Drug-related powers",desc:"Drug investigation and search powers.",status:"UNDER DEVELOPMENT"},
+ {id:"firearms",name:"Firearms",desc:"Firearms-related powers and procedures.",status:"UNDER DEVELOPMENT"}
+];
 
-function openPage(name) {
-  pages.forEach(p => p.classList.toggle('active',p.id===name));
-  navButtons.forEach(b => b.classList.toggle('active',b.dataset.page===name));
-  window.scrollTo(0,0);
-  if(name==='saved') renderSaved();
-}
-
-navButtons.forEach(b => {
-  b.addEventListener('click',()=>openPage(b.dataset.page));
-});
-
-document.querySelectorAll('[data-open]').forEach(b => {
-  b.addEventListener('click',()=>openPage(b.dataset.open));
-});
-
-const powerData = {
- arrest: {
-  title:'Arrest',
-  description:'Reference topic covering arrest authority, statutory conditions, necessity, safeguards and custody procedures.',
-  source:'Crimes Act 1958',
-  search:'Arrest powers Victoria Police legislation'
- },
- search: {
-  title:'Search',
-  description:'Reference topic covering searches of persons, vehicles and property, including legal authority, grounds and applicable safeguards.',
-  source:'Search powers and applicable Victorian legislation',
-  search:'Search powers Victoria legislation'
- },
- entry: {
-  title:'Entry',
-  description:'Reference topic covering entry to premises, relevant authorisations, circumstances and legal limitations.',
-  source:'Applicable Victorian legislation',
-  search:'Police entry powers Victoria legislation'
- },
- questioning: {
-  title:'Questioning and Detention',
-  description:'Reference topic covering questioning, detention, interview requirements and safeguards.',
-  source:'Criminal Procedure Act 2009 and applicable legislation',
-  search:'Questioning detention Victoria legislation'
- },
- seizure: {
-  title:'Seizure and Evidence',
-  description:'Reference topic covering seizure authority, exhibit handling, recording and evidentiary continuity.',
-  source:'Applicable Victorian legislation',
-  search:'Police seizure evidence Victoria legislation'
- },
- traffic: {
-  title:'Traffic Powers',
-  description:'Reference topic covering roadside police powers, vehicle enforcement and relevant safeguards.',
-  source:'Road Safety Act 1986 and applicable legislation',
-  search:'Traffic police powers Victoria legislation'
- },
- drugs: {
-  title:'Drugs',
-  description:'Reference topic covering drug-related powers, investigations and statutory requirements.',
-  source:'Drugs, Poisons and Controlled Substances Act 1981',
-  search:'Drug offences police powers Victoria legislation'
- },
- firearms: {
-  title:'Firearms',
-  description:'Reference topic covering firearms-related legislation, search and seizure authority and safeguards.',
-  source:'Firearms Act 1996 and applicable legislation',
-  search:'Firearms Act Victoria legislation'
- }
+const arrest={
+ title:"Arrest and apprehension",
+ intro:"This reference is an introductory navigation aid to key Victorian statutory provisions. It is not a substitute for reading the current Act, checking the facts and confirming applicable Victoria Police policy.",
+ sections:[
+  {heading:"Section 457 — Arrest without warrant",body:"Section 457 establishes the general statutory framework: a person must not be arrested without a warrant except under the Crimes Act 1958 or another law that authorises it. Identify the specific source of authority before acting."},
+  {heading:"Section 458 — Person found committing an offence",body:"Section 458 provides an apprehension power for a person found committing an offence. The provision includes a necessity requirement: the person apprehending must believe on reasonable grounds that apprehension is necessary for one or more statutory reasons, including ensuring court attendance, preserving public order, preventing continuation or repetition of offending or protecting public safety or welfare. Read the full section and apply its precise terms to the circumstances."},
+  {heading:"Section 459 — Police apprehension powers",body:"Section 459 sets out powers for police officers and protective services officers to apprehend offenders without warrant in specified circumstances. Check the exact statutory grounds, definitions and any limits applying to the officer exercising the power. Do not assume the provisions applying to police officers and protective services officers are identical."},
+  {heading:"Section 459A — Entry and search of premises",body:"Section 459A provides a specific entry and search power for the purpose of arresting a person under section 458, section 459 or another enactment in the circumstances described by the section. It includes reasonable-grounds requirements concerning the person's presence at the place and permits reasonable force if necessary to enter. Check the full section before relying on it."},
+  {heading:"Section 464A — Detention of a person in custody",body:"Section 464A governs the detention of a person taken into custody for an offence. It addresses release, bail and the period in which the person may be held for investigation. The statutory requirements and any applicable extensions or exceptions must be checked in the current Act."},
+  {heading:"Section 464AAB — Aboriginal or Torres Strait Islander status",body:"An investigating official must ask a person taken into custody whether they are an Aboriginal person or a Torres Strait Islander as soon as practicable and before questioning or investigation under section 464A(2) begins. The Act also contains a note referring to notification obligations under section 464FA."}
+ ],
+ checklist:[
+  "Identify and record the precise statutory power relied upon.",
+  "Assess the facts and grounds objectively; distinguish information, belief and reasonable grounds.",
+  "Consider whether the statutory criteria and any necessity requirements are met.",
+  "Explain the reason for the arrest and communicate it to the person, subject to applicable law and circumstances.",
+  "Use only lawful and reasonable force where authorised and necessary.",
+  "Record the grounds, decision-making, timing, words used, force and relevant observations.",
+  "On taking a person into custody, comply with applicable custody, notification, questioning and recording requirements."
+ ],
+ caution:"This is a learning aid, not a complete statement of arrest law. The availability of a power depends on the precise facts, statutory wording, applicable case law and current policy. Do not rely on this summary alone to justify an arrest.",
+ url:"https://www.legislation.vic.gov.au/in-force/acts/crimes-act-1958/"
 };
 
-let saved = [];
-try {
- saved=JSON.parse(localStorage.getItem('policeOpsSaved')||'[]');
-} catch(e) {saved=[];}
-
-function showPower(key) {
- const item=powerData[key];
- if(!item)return;
- document.getElementById('powerList').classList.add('hidden');
- const detail=document.getElementById('powerDetail');
- detail.classList.remove('hidden');
- document.getElementById('powerContent').innerHTML=`
-  <div style="margin-top:18px">
-   <div class="eyebrow">POLICE POWERS REFERENCE</div>
-   <h2 class="detail-title">${item.title}</h2>
-   <p class="muted">${item.description}</p>
-   <div class="card">
-    <div class="eyebrow">LEGISLATIVE SOURCE TO CHECK</div>
-    <h3>${item.source}</h3>
-    <p class="muted">Exact section references and current legal requirements are to be verified before publication.</p>
-   </div>
-   <div class="notice">
-    OPERATIONAL CAUTION: This topic index does not establish that a power exists or that its conditions are met in a particular situation. Check current legislation, policy and procedures.
-   </div>
-   <button class="primary" id="savePower">★ Save this topic</button>
-   <p style="margin-top:18px"><a href="https://www.legislation.vic.gov.au/" target="_blank" rel="noopener">Check official Victorian legislation →</a></p>
-  </div>`;
- document.getElementById('savePower').addEventListener('click',()=>{
-  if(!saved.includes(key)) {
-   saved.push(key);
-   localStorage.setItem('policeOpsSaved',JSON.stringify(saved));
-  }
-  document.getElementById('savePower').textContent='✓ Saved';
- });
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="saved")renderSaved();
+ if(id==="powers")renderPowers();
+ window.scrollTo(0,0);
 }
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-document.querySelectorAll('[data-power]').forEach(b=>{
- b.addEventListener('click',()=>showPower(b.dataset.power));
-});
-
-document.getElementById('backPowers').addEventListener('click',()=>{
- document.getElementById('powerDetail').classList.add('hidden');
- document.getElementById('powerList').classList.remove('hidden');
-});
-
-document.getElementById('powerSearch').addEventListener('input',e=>{
- const term=e.target.value.toLowerCase();
- document.querySelectorAll('[data-power]').forEach(b=>{
-  b.classList.toggle('hidden',!b.textContent.toLowerCase().includes(term));
- });
-});
-
-document.getElementById('lawSearch').addEventListener('input',e=>{
- const term=e.target.value.toLowerCase();
- document.querySelectorAll('.law').forEach(b=>{
-  b.classList.toggle('hidden',!b.textContent.toLowerCase().includes(term));
- });
-});
-
-function renderSaved() {
- const list=document.getElementById('savedList');
- if(!saved.length) {
-  list.innerHTML='<div class="card muted">No saved topics yet. Open Police Powers to save a topic.</div>';
-  return;
- }
- list.innerHTML='';
- saved.forEach(key=>{
-  if(!powerData[key])return;
-  const b=document.createElement('button');
-  b.className='category';
-  b.textContent=powerData[key].title+' →';
-  b.addEventListener('click',()=>{
-   openPage('powers');
-   showPower(key);
-  });
+function renderPowers(){
+ const q=(document.getElementById("powerSearch").value||"").toLowerCase();
+ const list=document.getElementById("powerList");
+ list.innerHTML="";
+ powers.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q)).forEach(p=>{
+  const b=document.createElement("button");
+  b.className="tile";
+  b.style.width="100%";
+  b.style.margin="5px 0";
+  b.innerHTML="<strong>"+p.name+"</strong><span>"+p.desc+"</span><br><span class='tag'>"+p.status+"</span>";
+  b.onclick=()=>openPower(p.id);
   list.appendChild(b);
  });
 }
-
-if('serviceWorker' in navigator) {
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+function openPower(id){
+ const d=document.getElementById("powerDetail");
+ if(id!=="arrest"){
+  const p=powers.find(x=>x.id===id);
+  d.innerHTML="<div class='card'><h2>"+p.name+"</h2><span class='tag'>UNDER DEVELOPMENT</span><p>"+p.desc+"</p><p class='muted'>This topic has not yet been verified or developed. Do not treat this placeholder as legal guidance.</p></div>";
+  return;
+ }
+ let html="<div class='card'><span class='tag'>CRIMES ACT 1958 (VIC)</span><span class='tag'>ARREST REFERENCE</span><h2>"+arrest.title+"</h2><p>"+arrest.intro+"</p>";
+ arrest.sections.forEach(s=>html+="<div class='card'><h3>"+s.heading+"</h3><p>"+s.body+"</p></div>");
+ html+="<h2>Operational prompt checklist</h2><ul>"+arrest.checklist.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+ html+="<div class='warning'><strong>Important caution</strong><p>"+arrest.caution+"</p></div>";
+ html+="<p><strong>Primary source:</strong><br><a class='source' href='"+arrest.url+"' target='_blank' rel='noopener'>Open current Crimes Act 1958 — Victorian legislation</a></p>";
+ html+="<p class='small muted'>Source checked: 2 December 2026. Confirm the current authorised version each time you use this reference.</p>";
+ html+="<button class='action' onclick='saveReference(\"arrest\",\"Arrest — Crimes Act 1958\")'>☆ Save reference</button></div>";
+ d.innerHTML=html;
+}
+function getSaved(){try{return JSON.parse(localStorage.getItem("policeOpsSaved")||"[]")}catch(e){return[]}}
+function saveReference(id,name){
+ let saved=getSaved();
+ if(!saved.some(x=>x.id===id)){saved.push({id,name});localStorage.setItem("policeOpsSaved",JSON.stringify(saved))}
+ alert("Reference saved.");
+}
+function renderSaved(){
+ const box=document.getElementById("savedList"),saved=getSaved();
+ if(!saved.length){box.innerHTML="<div class='card'>No saved references yet.</div>";return}
+ box.innerHTML="";
+ saved.forEach(x=>{
+  const div=document.createElement("div");div.className="card";
+  const title=document.createElement("strong");title.textContent=x.name;
+  const open=document.createElement("button");open.className="secondary";open.textContent="Open";open.onclick=()=>{showPage("powers");document.getElementById("powerSearch").value="";renderPowers();openPower(x.id)};
+  const remove=document.createElement("button");remove.className="secondary";remove.textContent="Remove";remove.onclick=()=>{localStorage.setItem("policeOpsSaved",JSON.stringify(getSaved().filter(y=>y.id!==x.id)));renderSaved()};
+  div.append(title,document.createElement("br"),open,remove);box.appendChild(div);
  });
 }
+const actNames=["Crimes Act 1958","Summary Offences Act 1966","Criminal Procedure Act 2009","Victoria Police Act 2013","Road Safety Act 1986","Control of Weapons Act 1990","Drugs, Poisons and Controlled Substances Act 1981","Family Violence Protection Act 2008"];
+document.getElementById("acts").innerHTML=actNames.map(a=>"<div class='card'><strong>"+a+"</strong><p class='small muted'>Open the official Victorian legislation register and search for the current in-force version.</p><a class='source' href='https://www.legislation.vic.gov.au/' target='_blank' rel='noopener'>Find official Act</a></div>").join("");
+renderPowers();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
 </script>
 </body>
 </html>
